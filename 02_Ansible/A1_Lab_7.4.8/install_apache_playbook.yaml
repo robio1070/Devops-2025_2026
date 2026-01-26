@@ -1,0 +1,11 @@
+---
+- name: Install Apache web server
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Install apache2
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes

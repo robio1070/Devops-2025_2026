@@ -1,0 +1,17 @@
+---
+- name: Install and start Apache
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Install apache2
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+
+    - name: Ensure apache is running
+      service:
+        name: apache2
+        state: started
+        enabled: yes
